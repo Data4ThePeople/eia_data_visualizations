@@ -195,7 +195,7 @@ for col, rows in chart_data.items():
 
 
 # ── D4TP logo ──────────────────────────────────────────────────────────────────
-LOGO_PATH = r"C:\Users\amand\Workspace\D4TP\logos\d4tp-text-dark@2x.png"
+LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "logo", "d4tp-text-dark@2x.png")
 _mime = mimetypes.guess_type(LOGO_PATH)[0] or "image/png"
 with open(LOGO_PATH, "rb") as _f:
     LOGO_SRC = f"data:{_mime};base64,{base64.b64encode(_f.read()).decode()}"

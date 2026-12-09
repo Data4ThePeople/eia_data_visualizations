@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the EIA weekly visualization update (Wed, Thu fallback)
+
+[Timer]
+# Local time (America/Denver). 2 PM MT = 4 PM ET, after the 1 PM ET API release.
+OnCalendar=Wed,Thu *-*-* 14:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
