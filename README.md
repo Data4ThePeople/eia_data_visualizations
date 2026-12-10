@@ -10,7 +10,7 @@ Exploratory analysis of weekly U.S. petroleum stock data from the Energy Informa
 | `scripts/` | Build, publishing, and automation scripts (Python + Bash) |
 | `media/` | Animated GIF exports of the visualizations |
 | `docs/` | The WordPress embed guide |
-| `archive/` | The original notebook/`.xls` workflow and v1–v3 charts (superseded) |
+| `archive/` | The original notebook/`.xls` workflow, v1–v3 charts (superseded), and the retired Windows automation (`weekly_update.ps1`, `publish_embed.ps1`) |
 
 ## Data
 
@@ -100,5 +100,22 @@ systemctl --user list-timers eia-weekly-update.timer   # next/last run
 systemctl --user start eia-weekly-update.service       # run now through systemd
 journalctl --user -u eia-weekly-update.service         # service output
 ```
+
+### Verifying the systemd run
+
+The script can be run by hand, but the timer runs it through systemd, which has a different environment (no shell profile, minimal `PATH`). To confirm that path works without waiting for the schedule:
+
+```bash
+systemctl --user start eia-weekly-update.service   # blocks until the run finishes
+systemctl --user status eia-weekly-update.service  # "Active: inactive (dead)" + "status=0/SUCCESS" means it worked
+journalctl --user -u eia-weekly-update.service -n 30 --no-pager
+tail -20 weekly_update.log
+```
+
+Expected result when the week's data is already published: the log shows `no new data yet (latest is YYYY-MM-DD, already published) - nothing to do`, the service exits 0, and no Slack message is sent (except the Thursday "no data all week" warning). A failure shows `FAILED: <reason>` in the log, exits 1, and posts the reason to Slack. Check the schedule with `systemctl --user list-timers eia-weekly-update.timer`. After editing the files in `scripts/systemd/`, copy them to `~/.config/systemd/user/` and run `systemctl --user daemon-reload`.
+
+### Windows version (archived)
+
+The original PowerShell automation (`weekly_update.ps1`, run by a Windows Task Scheduler task, plus `publish_embed.ps1` for the retired embeds repo) is kept in `archive/` in case it's needed again. `weekly_update.ps1` locates the repo root as the parent of its own folder, so it still works from `archive/`. It expects `.venv\Scripts\python.exe`, and the Task Scheduler task must point at its new path. `publish_embed.ps1` has hard-coded Windows paths and is no longer needed.
 
 The seasonality page is published on the Data 4 The People site, which reads the data from this repo, so no separate embed step is needed.
