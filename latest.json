@@ -5,8 +5,9 @@
   "change": 2.4,
   "data_date": "2026-12-04",
   "release_date": "2026-12-09",
+  "release_date_is_observed": true,
   "next_release": "2026-12-16",
-  "dates_are_estimates": true,
+  "next_release_is_estimate": true,
   "post_url": "https://www.data4thepeople.com/p/methodology-the-petroleum-inventory-seasonality-ch",
   "details": [
     {

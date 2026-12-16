@@ -4,9 +4,15 @@ Pulls the five weekly stock series from the EIA API (the same endpoint and retry
 the visualization scripts), then writes:
 
   data/weekly_stocks.csv  every week since 1982, one column per series, thousand barrels
+  data/release_dates.csv  the day each week's data was first seen here (see below)
   latest.json             the headline number and dates the website's tracker card reads
                           (D4-346). It sits in the repo root next to the charts, so it is
                           published at https://data4thepeople.github.io/eia_data_visualizations/latest.json
+
+Release dates: the EIA API gives no release date, so `release_date` is the day this script
+first saw each week's data (data/release_dates.csv, seeded from the "data up to" commits).
+It is when the data was out by, not the EIA's publish time: the update runs Wednesday and
+Thursday only, so a missed run makes it later. `next_release` is still an estimate.
 
 Headline: U.S. commercial crude oil stocks (excludes the Strategic Petroleum Reserve).
 Run from the repo root:  .venv/bin/python scripts/tracker_feed.py
@@ -39,6 +45,7 @@ SERIES = {
 POST_URL = "https://www.data4thepeople.com/p/methodology-the-petroleum-inventory-seasonality-ch"
 CSV_PATH = REPO / "data" / "weekly_stocks.csv"
 JSON_PATH = REPO / "latest.json"
+SEEN_PATH = REPO / "data" / "release_dates.csv"
 TRIES, WAIT = 4, 10  # the EIA API stalls around release time; retry with a growing pause
 
 
@@ -83,6 +90,19 @@ def point(df, col, label, unit_div=1.0, unit="thousand bbl"):
     return {"name": label, "value": round(cur / unit_div, 1), "unit": unit, "change": round((cur - prev) / unit_div, 1)}
 
 
+def first_seen(latest):
+    """Day this script first saw `latest`; records today if it is new."""
+    seen = {}
+    if SEEN_PATH.exists():
+        for line in SEEN_PATH.read_text().splitlines()[1:]:
+            k, v = line.split(",")
+            seen[k] = v
+    if latest not in seen:
+        seen[latest] = date.today().isoformat()
+        SEEN_PATH.write_text("data_date,first_seen\n" + "".join(f"{k},{seen[k]}\n" for k in sorted(seen)))
+    return date.fromisoformat(seen[latest])
+
+
 def main():
     df = pd.concat([fetch(sid) for sid in SERIES], axis=1).sort_index()
     df.index.name = "period"
@@ -93,17 +113,17 @@ def main():
         print(f"partial week {latest}: {df.loc[latest][df.loc[latest].isna()].index.tolist()} missing; nothing written")
         return 0
 
-    data_date = date.fromisoformat(latest)
-    # EIA's weekly report comes out the Wednesday after the Friday week-ending date; a holiday can
-    # push it a day. These are the usual dates, not the EIA's published calendar.
-    release = data_date + timedelta(days=5)
+    # Observed: the day this week's data was first seen. Next release: the usual Wednesday a week
+    # later (a holiday can push it a day); not the EIA's published calendar.
+    release = first_seen(latest)
     head = point(df, "crude_commercial", "U.S. commercial crude oil stocks", 1000, "million bbl")
     feed = {
         **head,
         "data_date": latest,
         "release_date": release.isoformat(),
-        "next_release": (release + timedelta(days=7)).isoformat(),
-        "dates_are_estimates": True,
+        "release_date_is_observed": True,
+        "next_release": (date.fromisoformat(latest) + timedelta(days=12)).isoformat(),
+        "next_release_is_estimate": True,
         "post_url": POST_URL,
         "details": [
             point(df, "crude_total", "Crude oil including the SPR", 1000, "million bbl"),

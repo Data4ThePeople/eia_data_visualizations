@@ -32,9 +32,10 @@ Week number is computed as `(day-of-year − 1) ÷ 7 + 1`, capped at 52.
 | File | Contents |
 |------|----------|
 | `data/weekly_stocks.csv` | Every week since 1982: crude oil incl. SPR, commercial crude, SPR, distillate, gasoline (thousand barrels) |
-| `latest.json` (repo root) | Headline number (U.S. commercial crude stocks, million barrels), change since last week, `data_date`, estimated `release_date` and `next_release`, and the other series under `details`. Published at `https://data4thepeople.github.io/eia_data_visualizations/latest.json` |
+| `data/release_dates.csv` | The day each week's data was first seen here (seeded from the "data up to" commits, then added to by the script) |
+| `latest.json` (repo root) | Headline number (U.S. commercial crude stocks, million barrels), change since last week, `data_date`, `release_date` (observed: the day the data was first seen), estimated `next_release`, and the other series under `details`. Published at `https://data4thepeople.github.io/eia_data_visualizations/latest.json` |
 
-`weekly_update.sh` runs it after the charts and commits both files with them. It writes nothing if the EIA's newest week is only partly posted. Run by hand: `.venv/bin/python scripts/tracker_feed.py`. The release dates are the usual Wednesday pattern, not the EIA calendar, and `dates_are_estimates` says so.
+`weekly_update.sh` runs it after the charts and commits both files with them. It writes nothing if the EIA's newest week is only partly posted. Run by hand: `.venv/bin/python scripts/tracker_feed.py`. `release_date` is when the script first saw the week, so it is when the data was out by, not the EIA's publish time (the update only runs Wednesday and Thursday, so a missed run makes it later). `next_release` is the usual Wednesday pattern, not the EIA calendar, and `next_release_is_estimate` says so.
 
 ## Visualizations
 

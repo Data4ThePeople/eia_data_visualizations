@@ -35,6 +35,7 @@ HTML_FILES=(
 FEED_FILES=(
   latest.json
   data/weekly_stocks.csv
+  data/release_dates.csv
 )
 
 log() { printf '%s  %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG"; }
