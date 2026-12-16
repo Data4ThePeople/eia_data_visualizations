@@ -31,6 +31,11 @@ HTML_FILES=(
   petroleum_seasonality_animation.html
   inventory_dot_strip_viz.html
 )
+# Tracker feed for the website's data tracker card (scripts/tracker_feed.py).
+FEED_FILES=(
+  latest.json
+  data/weekly_stocks.csv
+)
 
 log() { printf '%s  %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" | tee -a "$LOG"; }
 
@@ -102,6 +107,10 @@ dot_out="$("$PY" scripts/inventory_dot_strip.py 2>>"$LOG")" \
   || fail "inventory_dot_strip.py failed (see $LOG)"
 while IFS= read -r line; do log "  $line"; done <<<"$dot_out"
 
+log "running tracker_feed.py"
+"$PY" scripts/tracker_feed.py >>"$LOG" 2>&1 \
+  || fail "tracker_feed.py failed (see $LOG)"
+
 # Latest data date, from the script's own sanity-check line.
 data_date="$(grep -oP 'Last available week of data: \K\d{4}-\d{2}-\d{2}' <<<"$dot_out" | head -1)"
 [[ -n "$data_date" ]] || fail "could not find the data date in inventory_dot_strip.py output"
@@ -126,14 +135,14 @@ if [[ "$last_msg" =~ data\ up\ to\ ([0-9]{4}-[0-9]{2}-[0-9]{2}) ]]; then
   fi
 fi
 
-if [[ -z "$(git status --porcelain -- "${HTML_FILES[@]}")" ]]; then
+if [[ -z "$(git status --porcelain -- "${HTML_FILES[@]}" "${FEED_FILES[@]}")" ]]; then
   log "data date $data_date is new but no HTML changed - nothing to commit"
   notify warn "Data date $data_date is new but no HTML changed, so nothing was committed."
   exit 0
 fi
 
 message="week $week, data up to $data_date"
-git add -- "${HTML_FILES[@]}"
+git add -- "${HTML_FILES[@]}" "${FEED_FILES[@]}"
 git commit -m "$message" >>"$LOG" 2>&1 || fail "git commit failed (see $LOG)"
 log "committed: $message"
 

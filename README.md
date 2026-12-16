@@ -25,6 +25,17 @@ Four EIA weekly ending-stocks series, all in thousand barrels, fetched live from
 
 Week number is computed as `(day-of-year − 1) ÷ 7 + 1`, capped at 52.
 
+### Saved data and tracker feed
+
+`scripts/tracker_feed.py` saves the API data and writes the feed the website's data tracker card reads (D4-346):
+
+| File | Contents |
+|------|----------|
+| `data/weekly_stocks.csv` | Every week since 1982: crude oil incl. SPR, commercial crude, SPR, distillate, gasoline (thousand barrels) |
+| `latest.json` (repo root) | Headline number (U.S. commercial crude stocks, million barrels), change since last week, `data_date`, estimated `release_date` and `next_release`, and the other series under `details`. Published at `https://data4thepeople.github.io/eia_data_visualizations/latest.json` |
+
+`weekly_update.sh` runs it after the charts and commits both files with them. It writes nothing if the EIA's newest week is only partly posted. Run by hand: `.venv/bin/python scripts/tracker_feed.py`. The release dates are the usual Wednesday pattern, not the EIA calendar, and `dates_are_estimates` says so.
+
 ## Visualizations
 
 Two build scripts generate three HTML files, all in the repo root; each opens directly in a browser (Plotly CDN, no server needed):
