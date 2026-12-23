@@ -1,38 +1,38 @@
 {
   "name": "U.S. commercial crude oil stocks",
-  "value": 424.6,
+  "value": 423.3,
   "unit": "million bbl",
-  "change": 2.4,
-  "data_date": "2026-12-04",
-  "release_date": "2026-12-09",
+  "change": 0.8,
+  "data_date": "2026-12-18",
+  "release_date": "2026-12-23",
   "release_date_is_observed": true,
-  "next_release": "2026-12-16",
+  "next_release": "2026-12-30",
   "next_release_is_estimate": true,
   "post_url": "https://www.data4thepeople.com/p/methodology-the-petroleum-inventory-seasonality-ch",
   "details": [
     {
       "name": "Crude oil including the SPR",
-      "value": 691.6,
+      "value": 682.8,
       "unit": "million bbl",
-      "change": -1.0
+      "change": -2.8
     },
     {
       "name": "Strategic Petroleum Reserve",
-      "value": 267.1,
+      "value": 259.4,
       "unit": "million bbl",
-      "change": -3.4
+      "change": -3.7
     },
     {
       "name": "Distillate fuel oil (diesel)",
-      "value": 112.7,
+      "value": 115.0,
       "unit": "million bbl",
-      "change": 5.9
+      "change": 1.7
     },
     {
       "name": "Total gasoline",
-      "value": 223.2,
+      "value": 227.2,
       "unit": "million bbl",
-      "change": 4.4
+      "change": 0.9
     }
   ],
   "source": "EIA Weekly Petroleum Status Report, weekly ending stocks (API v2 petroleum/stoc/wstk)"
