@@ -1,0 +1,11 @@
+{
+  "title": "Diesel stocks by week of the year, 1982 to 2026",
+  "caption": "Million barrels, weekly, through the week ending October 9, 2026.",
+  "source": "EIA Weekly Petroleum Status Report",
+  "source_ids": [],
+  "alt": "Animated line chart of U.S. diesel and heating oil stocks in million barrels by week of the year. Each year from 1982 to 2025 is a gray line, darker for newer decades, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold blue, one week at a time. It drops below the band in late May, stays below it, and ends at 102.6 million barrels in week 41, below every past year at that point.",
+  "width": "column",
+  "data_through": "2026-10-09",
+  "cadence": "weekly",
+  "method_link": "https://github.com/Data4ThePeople/eia_data_visualizations/blob/main/DATASETS.md"
+}

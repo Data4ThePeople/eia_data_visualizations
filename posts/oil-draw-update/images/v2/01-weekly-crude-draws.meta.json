@@ -1,0 +1,11 @@
+{
+  "title": "Weekly change in U.S. crude oil stocks since the war began",
+  "caption": "Million barrels, change from prior week, weeks ending March 6 to October 9, 2026.",
+  "source": "EIA Weekly Petroleum Status Report",
+  "source_ids": [],
+  "alt": "Bar chart of the weekly change in U.S. crude oil stocks for the 32 weeks ending March 6 to October 9, 2026, in million barrels. Each bar is split into commercial stocks in blue and the Strategic Petroleum Reserve in orange, with a black tick for the total. Large orange draws fill May and June. The largest total draw is 17.8 million barrels in the week ending May 15. The last bar, October 9, is outlined: a blue-only draw of 8.6 million barrels.",
+  "width": "column",
+  "data_through": "2026-10-09",
+  "cadence": "weekly",
+  "method_link": "https://github.com/Data4ThePeople/eia_data_visualizations/blob/main/DATASETS.md"
+}

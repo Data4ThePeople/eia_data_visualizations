@@ -1,0 +1,11 @@
+{
+  "title": "Gasoline stocks by week of the year, 1990 to 2026",
+  "caption": "Million barrels, weekly, through the week ending October 9, 2026.",
+  "source": "EIA Weekly Petroleum Status Report",
+  "source_ids": [],
+  "alt": "Animated line chart of U.S. gasoline stocks in million barrels by week of the year. Each year from 1990 to 2025 is a gray line, darker for newer decades, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold blue, one week at a time. It starts above the band, falls into it by late April, and ends at 208.3 million barrels in week 41, just below the average.",
+  "width": "column",
+  "data_through": "2026-10-09",
+  "cadence": "weekly",
+  "method_link": "https://github.com/Data4ThePeople/eia_data_visualizations/blob/main/DATASETS.md"
+}

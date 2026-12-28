@@ -4,8 +4,8 @@ subtitle: U.S. crude stocks fell 8.6 million barrels last week, all of it from c
 slug: oil-draw-update
 date: 2026-10-16
 section: Data 4 Thought
-hero: images/oil-draw-update-hero-1680x1080.png
-hero_alt: Headline in blue reads 8.6 million barrels, of commercial crude drawn in one week, the most since the war began, under a small label reading Oil Update. Below it, a bar chart of weekly changes in U.S. crude oil stocks since March, split into commercial stocks in blue and the Strategic Petroleum Reserve in gold. Earlier weeks are dimmed, with deep gold draws in May and June. The last bar, October 9, is bright blue and outlined.
+hero: images/v2/oil-draw-update-hero-1680x1080.png
+hero_alt: Words read: Data story. U.S. crude oil stocks, week by week. Weekly change since the war began in 2026. Data 4 The People. Beside them, a bar chart of weekly changes in million barrels from March to October, split into commercial stocks in blue and the Strategic Petroleum Reserve in orange, with a black tick for the total. The deepest draws are in May and June.
 meta_title: Oil Inventories: Biggest Commercial Crude Draw of the War
 description: EIA data for the week ending October 9, 2026: the largest commercial crude draw since the war began, and diesel stocks at a low for this time of year.
 keywords: EIA weekly petroleum status report, U.S. crude oil inventories, commercial crude oil draw, diesel inventories 2026, Strategic Petroleum Reserve drawdown, gasoline inventories, 2026 energy crisis
@@ -30,7 +30,9 @@ U.S. crude oil stocks fell 8.6 million barrels last week. That figure combines t
 
 It was not the largest drop in total crude, though. The chart below shows the weekly change in both parts since the war began.
 
-![Bar chart titled Weekly change in U.S. crude oil stocks since the war began, for the 32 weeks ending March 6 to October 9, 2026, in million barrels. Each bar is split into commercial stocks in blue and the Strategic Petroleum Reserve in gold, with a white tick for the total. Large gold draws fill May and June; the largest total draw is 17.8 million barrels in the week ending May 15. The last bar, October 9, is outlined: a blue-only draw of 8.6 million barrels.](images/01-weekly-crude-draws.png)
+#### Weekly change in U.S. crude oil stocks since the war began
+
+![Bar chart of the weekly change in U.S. crude oil stocks for the 32 weeks ending March 6 to October 9, 2026, in million barrels. Each bar is split into commercial stocks in blue and the Strategic Petroleum Reserve in orange, with a black tick for the total. Large orange draws fill May and June. The largest total draw is 17.8 million barrels in the week ending May 15. The last bar, October 9, is outlined: a blue-only draw of 8.6 million barrels.](images/v2/01-weekly-crude-draws.png)
 *Weekly change in U.S. crude oil stocks, commercial and Strategic Petroleum Reserve, weeks ending March 6 to October 9, 2026. Source: EIA Weekly Petroleum Status Report.*
 
 The biggest weeks came in May and June, when the SPR was releasing the most oil. The largest was the week ending May 15, when total stocks fell 17.8 million barrels, and 56% of that came from the reserve. Last week ranks 11th of the 32 weeks since the war began. It was the largest total drop since the week ending July 24.
@@ -43,8 +45,10 @@ Diesel stocks fell 2.5 million barrels last week, a drop of 2.4%, to 102.6 milli
 
 The animation below draws every year of diesel stocks since 1982, then slows down to add 2026 one week at a time.
 
-![Animated line chart titled U.S. Distillate Fuel Oil (Diesel): Weekly Seasonality. It shows diesel stocks in million barrels by week of the year, one line per year from 1982 to 2025, colored by decade, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold red, one week at a time. It drops below the gray band in late May, stays below it, and ends at 102.6 million barrels in week 41, below every past year at that point.](images/02-diesel-seasonality.gif)
-*Diesel and heating oil stocks by week of the year, 1982 to 2026. The red line is 2026, through the week ending October 9. Source: EIA weekly stocks, series WDISTUS1.*
+#### Diesel stocks by week of the year, 1982 to 2026
+
+![Animated line chart of U.S. diesel and heating oil stocks in million barrels by week of the year. Each year from 1982 to 2025 is a gray line, darker for newer decades, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold blue, one week at a time. It drops below the band in late May, stays below it, and ends at 102.6 million barrels in week 41, below every past year at that point.](images/v2/02-diesel-seasonality.gif)
+*Diesel and heating oil stocks by week of the year, 1982 to 2026. The blue line is 2026, through the week ending October 9. Source: EIA weekly stocks, series WDISTUS1.*
 
 In August, we wrote that [we may be running out of the fuel that runs our economy](https://www.data4thepeople.com/p/running-out-of-diesel). Diesel stocks are lower now than they were then, and we are now heading into the winter, which increases the demand for heating oil, a close cousin to diesel.
 
@@ -54,8 +58,10 @@ Gasoline looks better. Stocks rose 3.5 million barrels last week, a gain of 1.7%
 
 The same animation for gasoline shows 2026 starting the year well above the usual range and falling back into the normal range by late April.
 
-![Animated line chart titled U.S. Total Gasoline: Weekly Seasonality. It shows gasoline stocks in million barrels by week of the year, one line per year from 1990 to 2025, colored by decade, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold red, one week at a time. It starts the year above the gray band, falls into it by late April, and ends at 208.3 million barrels in week 41, just below the dashed average.](images/03-gasoline-seasonality.gif)
-*Gasoline stocks by week of the year, 1990 to 2026. The red line is 2026, through the week ending October 9. Source: EIA weekly stocks, series WGTSTUS1.*
+#### Gasoline stocks by week of the year, 1990 to 2026
+
+![Animated line chart of U.S. gasoline stocks in million barrels by week of the year. Each year from 1990 to 2025 is a gray line, darker for newer decades, with a dashed average and a gray band for the middle half of past years. The 2026 line is drawn last in bold blue, one week at a time. It starts above the band, falls into it by late April, and ends at 208.3 million barrels in week 41, just below the average.](images/v2/03-gasoline-seasonality.gif)
+*Gasoline stocks by week of the year, 1990 to 2026. The blue line is 2026, through the week ending October 9. Source: EIA weekly stocks, series WGTSTUS1.*
 
 ## Our coverage of the 2026 energy crisis
 

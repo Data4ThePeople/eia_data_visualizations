@@ -26,5 +26,33 @@
     "height": 1080,
     "url": "https://images.prismic.io/data4thepeople/MrGwV-zRd_iL9NmT_oil-draw-update-hero-1680x1080.png?auto=format,compress",
     "stamp": "56507:1792145110"
+  },
+  "images/v2/01-weekly-crude-draws.png": {
+    "id": "hGhJ68Cgb-Axnw-v",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/hGhJ68Cgb-Axnw-v_01-weekly-crude-draws.png?auto=format,compress",
+    "stamp": "95371:1798484594"
+  },
+  "images/v2/02-diesel-seasonality.gif": {
+    "id": "ghlVDJOwlCfRNfEw",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/ghlVDJOwlCfRNfEw_02-diesel-seasonality.gif?auto=format,compress",
+    "stamp": "979947:1798484691"
+  },
+  "images/v2/03-gasoline-seasonality.gif": {
+    "id": "y-ysraE5lnJ1NLVg",
+    "width": 1600,
+    "height": 1000,
+    "url": "https://images.prismic.io/data4thepeople/y-ysraE5lnJ1NLVg_03-gasoline-seasonality.gif?auto=format,compress",
+    "stamp": "898809:1798484697"
+  },
+  "images/v2/oil-draw-update-hero-1680x1080.png": {
+    "id": "rHYe0ErzXcul7Fqq",
+    "width": 1680,
+    "height": 1080,
+    "url": "https://images.prismic.io/data4thepeople/rHYe0ErzXcul7Fqq_oil-draw-update-hero-1680x1080.png?auto=format,compress",
+    "stamp": "96410:1798484611"
   }
 }
