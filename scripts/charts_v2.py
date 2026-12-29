@@ -9,6 +9,7 @@ October 9, 2026, and every week that is also in data/weekly_draws.csv has to mat
 """
 import csv
 import json
+import subprocess
 import os
 import sys
 from pathlib import Path
@@ -113,7 +114,8 @@ def draws():
 
 def history(product):
     """{year: (weeks, million barrels)} as saved in the published tool, checked against the CSV."""
-    s = (ROOT / "petroleum_seasonality_v2_viz.html").read_text()
+    s = subprocess.run(["git", "-C", str(ROOT), "show", "52ec1b1:petroleum_seasonality_v2_viz.html"],
+                       capture_output=True, text=True, check=True).stdout     # the page before its December 2026 redesign
     data, _ = json.JSONDecoder().raw_decode(s[s.index("{", s.index("const CHART_DATA")):])
     ys = {r["year"]: (np.array(r["x"]), np.array(r["y"]) / 1000) for r in data[product]}
     wk, v = ys[2026]

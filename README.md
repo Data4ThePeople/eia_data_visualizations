@@ -39,7 +39,7 @@ Week number is computed as `(day-of-year − 1) ÷ 7 + 1`, capped at 52.
 
 ## Visualizations
 
-Two build scripts generate three HTML files, all in the repo root; each opens directly in a browser (Plotly CDN, no server needed):
+Two build scripts generate three HTML files, all in the repo root; each opens directly in a browser (self-contained, no charting library, light mode only):
 
 | Output (root) | Built by | Description |
 |---------------|----------|-------------|
@@ -60,7 +60,9 @@ Earlier iterations — the `eia_exploration.ipynb` notebook, manual `.xls` downl
 
 ## Dot strip — where the current year stands
 
-`scripts/inventory_dot_strip.py` fetches the same four series via the EIA API and generates `inventory_dot_strip_viz.html`, a standalone dot-strip visualization. For a selected week of the year, every year (1982–present) is one dot on a horizontal axis in thousand barrels, so the current year can be compared against the full history at the same point in the season. Prior-year median, mean, and IQR are overlaid, and the header shows the current year's delta to the prior-year median and mean. Decade chips in the legend highlight a decade Tableau-style (everything else dims; the stats never change), a play button animates through the current year's weeks, and the week selector is capped at the latest week with current-year data. In dark mode the 2000s and 2020s dots use a lighter step of the same decade ramps to keep 3:1 contrast against the dark background.
+`scripts/inventory_dot_strip.py` fetches the same four series via the EIA API and generates `inventory_dot_strip_viz.html`, a standalone dot-strip visualization. For a selected week of the year, every year (1982–present) is one dot on a horizontal axis in thousand barrels, so the current year can be compared against the full history at the same point in the season. Prior-year median, mean, and IQR are overlaid, and the hover readout shows each year's distance from the prior-year median. Decade chips in the legend highlight a decade Tableau-style (everything else dims; the stats never change), a play button animates through the current year's weeks, and the week selector is capped at the latest week with current-year data.
+
+The look and behavior of the pages live in `scripts/templates/`: `seasonality.html` and `dot_strip.html`, plus `shared.css`, `shared.js` and `d4tp_chart.css` (the site's chart theme, copied from the D4TP process folder). `scripts/viz_page.py` turns the EIA data into the pages' data and fills the templates. Inside an article frame a chart fills the frame's height and does not scroll. A link can open one view: `?product=gasoline`, `?decades=2010,2020`, `?week=20`.
 
 In both build scripts, EIA API calls retry automatically on timeouts, dropped connections, and 5xx errors — the API is known to stall around release time. 
 

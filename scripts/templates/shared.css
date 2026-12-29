@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.d4-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; min-width: 86px; padding: 0 12px;
+  border: 1px solid var(--d4-border-strong); border-radius: var(--d4-radius); background: var(--d4-bg);
+  color: var(--d4-text); font: inherit; cursor: pointer; }
+.d4-play svg { width: 12px; height: 12px; fill: currentColor; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border: 1px solid var(--d4-border-strong);
+  border-radius: var(--d4-radius); background: var(--d4-bg); color: var(--d4-text); font: inherit; font-weight: 600; cursor: pointer; }
+.chip i { display: inline-block; width: 18px; height: 3px; background: var(--c); }
+.chip i.dot { width: 10px; height: 10px; border-radius: 50%; }
+.chip.off { color: var(--d4-text-muted); font-weight: 400; border-color: var(--d4-grid); }
+.chip.off i { opacity: .25; }
+.chip.on { border-color: var(--d4-accent); background: var(--d4-accent-subtle); }
+@media (hover: hover) { .d4-play:hover, .chip:hover { border-color: var(--d4-accent-hover); color: var(--d4-accent-hover); } }
+@media (pointer: coarse) { .d4-play, .chip { min-height: 44px; } }
+#speeds { flex: none; flex-wrap: nowrap; }
+.d4-play { flex: none; }
+.chartbox { position: relative; }
+svg.chart { display: block; width: 100%; overflow: visible; }
+svg.chart text { font-family: var(--d4-font-body); }
+.d4-tooltip .row { display: flex; align-items: baseline; gap: 8px; margin: 1px 0; }
+.d4-tooltip .val { font-weight: 700; }
+.d4-tooltip .who { font-size: 13px; color: var(--d4-text-muted); }
+.d4-footer { border-top: 1px solid var(--d4-grid); padding-top: 6px; }
+.d4-footer .links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+
+/* Standalone page only: title, caption, table */
+.page-only { display: none; }
+html:not(.embed) .page-only { display: block; }
+.caption { margin: 2px 0 0; font-size: 14px; font-style: italic; color: var(--d4-text-muted); }
+.tblwrap { max-height: 420px; overflow: auto; border: 1px solid var(--d4-grid); }
+
+/* Inside the article frame: fill the frame height, never scroll */
+html.embed, html.embed body { height: 100%; overflow: hidden; }
+html.embed .wrap { height: 100%; max-width: none; gap: 8px; }   /* padding comes from d4tp_chart.css */
+html.embed .chartbox { flex: 1 1 auto; min-height: 0; }
+html.embed svg.chart { height: 100%; }
+@container (max-width: 599px) {
+  .wrap { padding: 16px; }
+  .d4-seg label { padding: 0 9px; }
+  .chips { gap: 6px; font-size: 13px; }
+  .chip { padding: 0 8px; gap: 6px; }
+  .chip i { width: 12px; }
+}
