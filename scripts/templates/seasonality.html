@@ -27,6 +27,7 @@
       <button class="d4-play" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="play-icon" d="M3 1.5v13l11-6.5z"/></svg><span id="play-word">Play</span></button>
       <div class="d4-seg" id="speeds" role="radiogroup" aria-label="Replay speed"></div>
     </div>
+    <button class="d4-button" id="latest" type="button" hidden>Show the latest week</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Decades and average"></div>
 
@@ -44,7 +45,7 @@
     </span>
   </p>
   <div class="d4-notes" id="notes" hidden>
-    <p><strong>What the lines show.</strong> Each line is one year of weekly stocks. The bold red line is the current year.
+    <p><strong>What the lines show.</strong> Each line is one year of weekly stocks. The bold red line is the newest year shown.
     Earlier years are colored by decade, from lighter (oldest) to darker (newest).</p>
     <p><strong>Average and band.</strong> The dashed line is the average of the earlier years in the decades you pick. The gray
     band runs from the 25th to the 75th percentile (the interquartile range, or IQR). It shows only when every decade is
@@ -65,7 +66,8 @@ const REPLAY = __REPLAY__;
 /*__SHARED_JS__*/
 (function () {
   'use strict';
-  const NOW = DATA.current_year, RED = '#c0392b';
+  const RED = '#c0392b';
+  let NOW = DATA.current_year;
   const PAL = {                      // light (oldest year of the decade) to dark (newest)
     1980: [[110, 200, 225, .28], [0, 120, 150, .86]], 1990: [[120, 200, 135, .28], [18, 122, 42, .86]],
     2000: [[118, 168, 228, .28], [10, 72, 172, .88]], 2010: [[248, 178, 82, .28], [185, 85, 5, .88]],
@@ -78,7 +80,15 @@ const REPLAY = __REPLAY__;
   const on = new Set(query.has('decades') ? query.get('decades').split(',').map(Number).filter(d => DECADES.includes(d)) : DECADES);
   let avgOn = query.get('average') !== '0', speed = 1, anim = null, hover = null, geo = null;
 
-  const series = () => DATA.products[product].years;
+  // ?through=2026-06-19 opens the chart as it stood that week. A button brings in the weeks since.
+  const asked = query.get('through') || '';
+  let until = /^\d{4}-\d\d-\d\d$/.test(asked) && asked < DATA.through ? asked : null;
+  if (until) NOW = +until.slice(0, 4);            // that year's line stays the bold one after the calendar turns
+  const series = () => DATA.products[product].years.filter(s => s.year <= NOW).map(s => {
+    if (!until || s.year !== NOW) return s;
+    const n = Math.max(1, s.d.filter(d => d <= until).length);
+    return { ...s, w: s.w.slice(0, n), v: s.v.slice(0, n), d: s.d.slice(0, n) };
+  });
   const current = () => series().find(s => s.year === NOW);
   const shown = () => series().filter(s => s.year < NOW && on.has(s.decade));
 
@@ -201,6 +211,12 @@ const REPLAY = __REPLAY__;
   }
 
   /* ---- controls ---- */
+  const latest = $('latest');
+  function dates() {
+    const c = current(); latest.hidden = !until;
+    $('through').textContent = until ? `Shown through ${fmtDate(c.d[c.d.length - 1])}.` : `Data through ${fmtDate(DATA.through)}. Updated weekly.`;
+  }
+  latest.addEventListener('click', () => { until = null; NOW = DATA.current_year; dates(); reset(); $('products').querySelector('input:checked').focus(); });
   radios($('products'), 'product', PRODUCTS.map(p => [p, DATA.products[p].label]), product, p => { product = p; reset(); });
   const chips = DECADES.map(d => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.setProperty('--c', MID[d]);
@@ -272,7 +288,7 @@ const REPLAY = __REPLAY__;
     e.preventDefault(); show({ year: NOW, week: w[i] });
   });
 
-  reset(); watchSize(render);
+  dates(); reset(); watchSize(render);
 })();
 </script>
 </body>

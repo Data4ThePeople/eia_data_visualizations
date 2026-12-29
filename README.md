@@ -62,6 +62,8 @@ Earlier iterations — the `eia_exploration.ipynb` notebook, manual `.xls` downl
 
 `scripts/inventory_dot_strip.py` fetches the same four series via the EIA API and generates `inventory_dot_strip_viz.html`, a standalone dot-strip visualization. For a selected week of the year, every year (1982–present) is one dot on a horizontal axis in thousand barrels, so the current year can be compared against the full history at the same point in the season. Prior-year median, mean, and IQR are overlaid, and the hover readout shows each year's distance from the prior-year median. Decade chips in the legend highlight a decade Tableau-style (everything else dims; the stats never change), a play button animates through the current year's weeks, and the week selector is capped at the latest week with current-year data.
 
+The seasonality chart takes address options: `?product=crude_oil|gasoline|distillate|spr`, and `?through=2026-06-19` to open it as it stood that week, with a "Show the latest week" button. Dated posts use `?through=`.
+
 The look and behavior of the pages live in `scripts/templates/`: `seasonality.html` and `dot_strip.html`, plus `shared.css`, `shared.js` and `d4tp_chart.css` (the site's chart theme, copied from the D4TP process folder). `scripts/viz_page.py` turns the EIA data into the pages' data and fills the templates. Inside an article frame a chart fills the frame's height and does not scroll. A link can open one view: `?product=gasoline`, `?decades=2010,2020`, `?week=20`.
 
 In both build scripts, EIA API calls retry automatically on timeouts, dropped connections, and 5xx errors — the API is known to stall around release time. 
