@@ -81,6 +81,20 @@ A systemd user timer (`eia-weekly-update.timer`) runs it every **Wednesday at 2:
 
 Every run appends to `weekly_update.log` in the repo root (gitignored). If a week's commit didn't appear, check there first.
 
+### The page's "Updated" date
+
+After a weekly update reaches GitHub, `scripts/update_prismic.py` changes the "Updated" date and the schema's `dateModified` on the [methodology page](https://www.data4thepeople.com/p/methodology-the-petroleum-inventory-seasonality-ch) and leaves a draft in Prismic's Migration Release. Publishing it is a manual step. If the page is already dated after the newest data, it does nothing.
+
+It runs on a Mac, not on the machine that updates the charts: Wednesday and Thursday at 4:30 PM and Monday at 11:00 AM Eastern, through launchd. It only reads GitHub and changes nothing in this repo. Log: `logs/update_prismic.log` (gitignored).
+
+```bash
+.venv/bin/python scripts/update_prismic.py -n --force   # show what it would change, send nothing
+cp scripts/launchd/org.data4thepeople.inventorypage-weekly.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/org.data4thepeople.inventorypage-weekly.plist
+```
+
+Posts that open the chart at a past week with `?through=` keep their own dates.
+
 ### Slack notifications
 
 The script posts to #research through a Slack incoming webhook and tags you. It reports success (with a link to the published page) and failure (with the reason). On Thursday it warns only if no new data has arrived all week. Settings live in `.env` (gitignored):

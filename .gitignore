@@ -3,3 +3,4 @@
 .venv/
 .claude/
 weekly_update.log
+logs/
