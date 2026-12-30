@@ -26,6 +26,8 @@ That said, here's the update on yesterday's data.
 
 ## Crude oil: a big draw, and none of it from the reserve
 
+::: spacer 5px
+
 U.S. crude oil stocks fell 8.6 million barrels last week. That figure combines two parts: commercial stocks, held by companies, and the Strategic Petroleum Reserve (SPR), held by the government. All of last week's drop came from commercial stocks. It was the largest weekly drop in commercial crude since the war began on February 28.
 
 It was not the largest drop in total crude, though. The chart below shows the weekly change in both parts since the war began.
@@ -41,6 +43,8 @@ What stands out is that the SPR did not change at all. Last week was the first w
 
 ## Diesel: the lowest for this time of year since 1982
 
+::: spacer 5px
+
 Diesel stocks fell 2.5 million barrels last week, a drop of 2.4%, to 102.6 million barrels. (EIA counts diesel and heating oil together as distillate fuel oil.) That is the lowest level for this week of the year in EIA's weekly data, which goes back to 1982. The next lowest was 106.1 million barrels in 2022. Stocks are 12.2% below the average for the same week from 2021 to 2025.
 
 The animation below draws every year of diesel stocks since 1982, then slows down to add 2026 one week at a time.
@@ -54,6 +58,8 @@ In August, we wrote that [we may be running out of the fuel that runs our econom
 
 ## Gasoline: back in the normal range
 
+::: spacer 5px
+
 Gasoline looks better. Stocks rose 3.5 million barrels last week, a gain of 1.7%, to 208.3 million barrels. That was the largest weekly gain since the war began. Gasoline stocks are 4.4% below the average for the same week from 2021 to 2025, but they sit near the middle of the range since 1990: 15 of the 36 earlier years were lower at this point.
 
 The same animation for gasoline shows 2026 starting the year well above the usual range and falling back into the normal range by late April.
@@ -64,6 +70,8 @@ The same animation for gasoline shows 2026 starting the year well above the usua
 *Gasoline stocks by week of the year, 1990 to 2026. The blue line is 2026, through the week ending October 9. Source: EIA weekly stocks, series WGTSTUS1.*
 
 ## Our coverage of the 2026 energy crisis
+
+::: spacer 5px
 
 Since June, we have followed the war's effects on oil, fuel and the things made from them. Here is a selection of those pieces in one place, oldest first.
 
@@ -83,9 +91,13 @@ You can follow U.S. oil and fuel stocks each week in our [free petroleum invento
 
 ## About the data
 
+::: spacer 5px
+
 All figures come from EIA's Weekly Petroleum Status Report: commercial crude oil (series WCESTUS1), crude oil in the SPR (WCSSTUS1), total crude oil including the SPR (WCRSTUS1), distillate fuel oil (WDISTUS1) and total gasoline (WGTSTUS1). Weekly commercial figures are estimates from a survey of companies, so any one week's change can be off, and EIA's monthly data later replaces them. The SPR figure is a count from the Department of Energy. "Since the war began" means the 32 weeks ending March 6 through October 9, 2026. For diesel and gasoline, "this week of the year" compares the week ending October 9 with the week closest to the same date in every earlier year, since 1982 for diesel and 1990 for gasoline.
 
 ## Common questions
+
+::: spacer 5px
 
 ### How much crude oil did U.S. stocks fall in the week ending October 9, 2026?
 
